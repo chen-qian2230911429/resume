@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>陈麒安 | 个人主页与简历</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, "Microsoft YaHei", sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.8;
+      color: #2f3542;
+      background: linear-gradient(135deg, #f4f7fb 0%, #eef3f8 100%);
+    }
+
+    .page {
+      max-width: 980px;
+      margin: 40px auto;
+      padding: 0 24px 50px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1f2937, #374151);
+      color: #fff;
+      padding: 44px 48px;
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(31, 41, 55, 0.18);
+      margin-bottom: 26px;
+    }
+
+    .hero-title {
+      font-size: 34px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      letter-spacing: 1px;
+    }
+
+    .hero-name {
+      font-size: 22px;
+      font-weight: 500;
+      opacity: 0.95;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: #e5e7eb;
+      margin-bottom: 22px;
+    }
+
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .contact a {
+      color: #fff;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: 0.2s;
+      word-break: break-all;
+    }
+
+    .contact a:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .section {
+      background: #fff;
+      padding: 30px 36px;
+      border-radius: 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      font-size: 22px;
+      color: #1f2937;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2::before {
+      content: "";
+      width: 5px;
+      height: 22px;
+      border-radius: 4px;
+      background: #334155;
+      display: inline-block;
+    }
+
+    h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      color: #111827;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    ul {
+      margin: 8px 0 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 5px;
+    }
+
+    .item {
+      margin-bottom: 20px;
+    }
+
+    .item:last-child {
+      margin-bottom: 0;
+    }
+
+    .time {
+      float: right;
+      color: #64748b;
+      font-size: 15px;
+      font-weight: normal;
+    }
+
+    .clear {
+      clear: both;
+    }
+
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .highlight-card {
+      background: #f8fafc;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .highlight-card strong {
+      display: block;
+      font-size: 20px;
+      color: #111827;
+      margin-bottom: 2px;
+    }
+
+    .highlight-card span {
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    .award-groups {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .award-group {
+      background: #f8fafc;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+
+    .award-group-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .award-group-title::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #334155;
+      display: inline-block;
+    }
+
+    .award-group ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .award-group li {
+      margin-bottom: 6px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #eef2f7;
+      color: #334155;
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin: 4px 5px 4px 0;
+      font-size: 14px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 14px;
+      margin-top: 28px;
+    }
+
+    @media (max-width: 700px) {
+      .page {
+        margin: 20px auto;
+        padding: 0 14px 30px;
+      }
+
+      .hero {
+        padding: 32px 26px;
+        border-radius: 16px;
+      }
+
+      .hero-title {
+        font-size: 28px;
+      }
+
+      .section {
+        padding: 24px 22px;
+      }
+
+      .time {
+        float: none;
+        display: block;
+        margin-top: 2px;
+      }
+
+      .contact {
+        display: block;
+      }
+
+      .contact a {
+        display: inline-block;
+        margin: 4px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="page">
+
+  <header class="hero">
+    <div class="hero-title">个人主页与简历</div>
+    <div class="hero-name">陈麒安</div>
+
+    <div class="subtitle">
+      中国科学院大学计算机专业本科生 | 算法竞赛 / 计算机系统 / 人工智能
+    </div>
+
+    <div class="contact">
+      <a href="mailto:chenqian241@mails.ucas.ac.cn">邮箱：chenqian241@mails.ucas.ac.cn</a>
+    </div>
+  </header>
+
+  <section class="section">
+    <h2>个人简介</h2>
+    <p>
+      本人为中国科学院大学计算机专业大二本科生，关注算法竞赛、计算机系统与人工智能方向。
+      具备较强的 C/C++ 编程能力、算法建模能力和自学能力，曾参与多项程序设计竞赛与计算机系统课程项目。
+    </p>
+
+    <div class="highlight-grid">
+      <div class="highlight-card">
+        <strong>6/100</strong>
+        <span>GPA 排名</span>
+      </div>
+      <div class="highlight-card">
+        <strong>4/100</strong>
+        <span>2025 年综合测评排名</span>
+      </div>
+      <div class="highlight-card">
+        <strong>ICPC 银牌</strong>
+        <span>2025 沈阳站</span>
+      </div>
+      <div class="highlight-card">
+        <strong>CET-4 656</strong>
+        <span>CET-6 583</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>教育经历</h2>
+    <div class="item">
+      <h3>
+        中国科学院大学 - 计算机专业 - 本科
+        <span class="time">2024.09 - 至今</span>
+      </h3>
+      <div class="clear"></div>
+      <ul>
+        <li>大二本科生，GPA 排名 6/100，2025 年综合测评排名 4/100。</li>
+        <li>主要学习方向包括算法设计、计算机组成原理、计算机系统与人工智能基础。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>荣誉奖项</h2>
+
+    <div class="award-groups">
+
+      <div class="award-group">
+        <div class="award-group-title">学业与综合荣誉</div>
+        <ul>
+          <li>2026 年中国科学院大学校级三好学生</li>
+          <li>2025 年中国科学院大学校级三好学生</li>
+        </ul>
+      </div>
+
+      <div class="award-group">
+        <div class="award-group-title">程序设计竞赛</div>
+        <ul>
+          <li>2025 年 ICPC 沈阳站银牌</li>
+          <li>2025 年 ICPC 西安站铜牌</li>
+          <li>2025 年晋级 ICPC 东亚分区总决赛</li>
+          <li>2024 年 CCPC 济南站铜牌</li>
+          <li>2026 年蓝桥杯省级一等奖</li>
+        </ul>
+      </div>
+
+      <div class="award-group">
+        <div class="award-group-title">学生工作</div>
+        <ul>
+          <li>中国科学院大学本科学生会宣传中心优秀干事</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>竞赛经历</h2>
+    <div class="item">
+      <h3>ACM/ICPC 与 CCPC 程序设计竞赛</h3>
+      <ul>
+        <li>长期参与算法竞赛训练，熟悉图论、动态规划、数学、字符串、数据结构等方向。</li>
+        <li>在团队比赛中承担算法分析与代码实现工作，具备较强的临场思考和团队协作能力。</li>
+        <li>通过高强度训练提升了复杂问题拆解、抽象建模和高效实现能力。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>项目与课程经历</h2>
+    <div class="item">
+      <h3>
+        计算机组成原理研讨课：CPU、Cache 与 DMA 设计
+        <span class="time">中国科学院大学</span>
+      </h3>
+      <div class="clear"></div>
+      <ul>
+        <li>完成单周期 CPU、多周期 CPU、五级流水线 CPU 的设计与实现。</li>
+        <li>在流水线 CPU 中处理数据相关、控制相关、暂停、前递、冲刷等关键问题。</li>
+        <li>设计并实现 Cache 与 DMA 相关模块，理解处理器、存储系统与外设之间的数据交互过程。</li>
+        <li>通过项目加深了对计算机系统底层结构、硬件控制逻辑和性能优化方法的理解。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>学生工作</h2>
+    <div class="item">
+      <h3>中国科学院大学本科学生会宣传中心干事</h3>
+      <ul>
+        <li>参与活动宣传、内容策划与材料整理等工作，获得优秀干事称号。</li>
+        <li>在学生工作中培养了沟通协作能力、组织执行能力和责任意识。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>技能特长</h2>
+    <p>
+      <span class="tag">C 语言</span>
+      <span class="tag">C++</span>
+      <span class="tag">算法竞赛</span>
+      <span class="tag">数据结构</span>
+      <span class="tag">数学</span>
+      <span class="tag">Python 学习中</span>
+      <span class="tag">Verilog 学习中</span>
+      <span class="tag">CPU 设计</span>
+      <span class="tag">Cache</span>
+      <span class="tag">DMA</span>
+      <span class="tag">人工智能</span>
+    </p>
+
+    <ul>
+      <li>熟练使用 C/C++ 进行程序设计与算法实现。</li>
+      <li>具备较强的算法分析能力，熟悉常见数据结构与算法思想。</li>
+      <li>正在学习 Python 与 Verilog，并关注其在人工智能和计算机系统方向的应用。</li>
+      <li>对算法、数学、人工智能和计算机系统方向有持续学习兴趣。</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>英语能力</h2>
+    <ul>
+      <li>大学英语四级：656；大学英语六级：583。</li>
+      <li>具备较好的英文资料阅读能力，能够阅读英文技术文档、算法题面和课程资料。</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>自我评价</h2>
+    <p>
+      本人学习认真，基础扎实，善于通过竞赛训练和课程项目提升理论理解与工程实践能力。
+      未来希望继续在算法、数学、人工智能和计算机系统方向深入学习。
+    </p>
+  </section>
+
+  <div class="footer">
+    © 2026 陈麒安 | Personal Resume
+  </div>
+
+</div>
+
+</body>
+</html>
